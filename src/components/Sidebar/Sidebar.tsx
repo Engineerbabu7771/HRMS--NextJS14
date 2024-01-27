@@ -13,6 +13,7 @@ import SingleChoice from './SingleChoice'
 import NestedRecruitmentOptions from './NestedRecuritmentOptions';
 
 import {usePathname} from 'next/navigation';
+import SidebarMobileView from './SidebarMobileView';
 
 type Props = {}
 
@@ -20,9 +21,9 @@ export default function Sidebar ({}: Props) {
   
   const pathname = usePathname();
 
-
-  return (
-    <aside className='w-[7vw] lg:w-[15vw] border-r-2 border-gray-200'>
+  return (<>
+  <SidebarMobileView />
+    <aside className='hidden lg:block lg:w-[15vw] border-r-2 border-gray-200'>
       <SingleChoice Text={'Dashboard'} Icon={RiHomeHeartLine} pathname={'/'} />
 
       <SingleChoice
@@ -66,5 +67,7 @@ export default function Sidebar ({}: Props) {
       {/* THIS IS TWO NESTED OPTIONS FOR RECUIRTMENTS! */}
       <NestedRecruitmentOptions />
     </aside>
+  </>
+
   )
 }
