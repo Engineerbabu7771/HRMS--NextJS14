@@ -17,7 +17,7 @@ export default function AttachmentsView ({ data }: Props) {
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
     if (!event?.target?.files) return
-    await uploadPdf(event?.target?.files[0])
+    await uploadPdf(event?.target?.files[0],"job")
   }
 
   return (

@@ -10,7 +10,7 @@ type Props = {
 }
 
 export default function EachFile ({index,eachFile}: Props) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = React.useState(false)
 
   return (
     <>
